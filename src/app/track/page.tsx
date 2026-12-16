@@ -21,7 +21,7 @@ const stages = [
 export default function TrackPage() {
   return (
     <SiteShell>
-      <PageBanner crumb="Track Order" title="Track your shipment" image="/images/about-2.jpg"
+      <PageBanner crumb="Track Order" title="Track your shipment" image="/images/trucks.jpg"
         text="Enter the tracking number from your confirmation email or customer account." />
       <section className="s-section">
         <div className="s-wrap s-narrow"><TrackBox /></div>

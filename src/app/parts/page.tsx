@@ -15,7 +15,7 @@ const categories = ["Engines", "Transmissions", "Body parts", "Electrical", "Bra
 export default function PartsPage() {
   return (
     <SiteShell cta={false}>
-      <PageBanner crumb="Auto Parts" title="New & used auto parts from the U.S." image="/images/ind-3.jpg"
+      <PageBanner crumb="Auto Parts" title="New & used auto parts from the U.S." image="/images/engine.jpg"
         text="Tell us the part you need. We check the fit, find the best price and ship it to you." />
       <section className="s-section">
         <div className="s-wrap s-two">

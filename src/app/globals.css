@@ -14,6 +14,7 @@
   --max: 1600px;
   --pad-x: 40px;
   --pad-y: 100px;
+  --font-inter: "Inter"; --font-manrope: "Manrope"; --font-jakarta: "Plus Jakarta Sans";
   --font: var(--font-inter), "Inter", system-ui, sans-serif;
   --font-btn: var(--font-manrope), "Manrope", system-ui, sans-serif;
 }

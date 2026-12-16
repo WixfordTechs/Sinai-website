@@ -13,12 +13,12 @@ const quick: { icon: IconName; title: string; text: string; href: string; tone: 
 ];
 
 const homeServices: { icon: IconName; tag: string; tone: string; title: string; text: string; img: string; href: string }[] = [
-  { icon: "car", tag: "Dealers & Auctions", tone: "navy", title: "Vehicle Sourcing", text: "We find, inspect and buy vehicles from trusted U.S. dealerships and auctions like Copart and IAA.", img: "/images/lane.jpg", href: "/services/vehicle-sourcing" },
-  { icon: "gear", tag: "New & Tested Used", tone: "teal", title: "Auto Parts Procurement", text: "Engines, transmissions, body and electrical parts – new or used, sourced and checked for fit.", img: "/images/ind-3.jpg", href: "/services/auto-parts-procurement" },
-  { icon: "plane", tag: "Air Express", tone: "orange", title: "Air Cargo", text: "Fast air freight for urgent parts and small shipments, door-to-door.", img: "/images/ind-6.jpg", href: "/shipping" },
-  { icon: "ship", tag: "Container & RoRo", tone: "gold", title: "Ocean Freight", text: "RoRo and container shipping for vehicles and heavy cargo to West African ports.", img: "/images/service-item.jpg", href: "/services/ocean-shipping" },
-  { icon: "warehouse", tag: "U.S. Hub", tone: "navy", title: "Warehousing & Consolidation", text: "Store items at our U.S. warehouse and combine them into one shipment.", img: "/images/ind-4.jpg", href: "/services/warehouse-receiving" },
-  { icon: "truck", tag: "Ghana Delivery", tone: "green", title: "Door-to-Door Delivery", text: "From the U.S. seller to your doorstep in Ghana – we handle every step.", img: "/images/quote.jpg", href: "/services/customs-and-delivery" },
+  { icon: "car", tag: "Dealers & Auctions", tone: "navy", title: "Vehicle Sourcing", text: "We find, inspect and buy vehicles from trusted U.S. dealerships and auctions like Copart and IAA.", img: "/images/suv.jpg", href: "/services/vehicle-sourcing" },
+  { icon: "gear", tag: "New & Tested Used", tone: "teal", title: "Auto Parts Procurement", text: "Engines, transmissions, body and electrical parts – new or used, sourced and checked for fit.", img: "/images/engine.jpg", href: "/services/auto-parts-procurement" },
+  { icon: "plane", tag: "Air Express", tone: "orange", title: "Air Cargo", text: "Fast air freight for urgent parts and small shipments, door-to-door.", img: "/images/air.jpg", href: "/shipping" },
+  { icon: "ship", tag: "Container & RoRo", tone: "gold", title: "Ocean Freight", text: "RoRo and container shipping for vehicles and heavy cargo to West African ports.", img: "/images/ocean.jpg", href: "/services/ocean-shipping" },
+  { icon: "warehouse", tag: "U.S. Hub", tone: "navy", title: "Warehousing & Consolidation", text: "Store items at our U.S. warehouse and combine them into one shipment.", img: "/images/warehouse.jpg", href: "/services/warehouse-receiving" },
+  { icon: "truck", tag: "Ghana Delivery", tone: "green", title: "Door-to-Door Delivery", text: "From the U.S. seller to your doorstep in Ghana – we handle every step.", img: "/images/trucks.jpg", href: "/services/customs-and-delivery" },
 ];
 
 const steps = [
@@ -44,7 +44,7 @@ export default function Home() {
     <SiteShell>
       {/* Hero */}
       <section className="s-hero">
-        <Image src="/images/ind-2.jpg" alt="" fill priority sizes="100vw" className="s-hero-img" />
+        <Image src="/images/hero.jpg" alt="" fill priority sizes="100vw" className="s-hero-img" />
         <div className="s-wrap s-hero-grid">
           <div>
             <span className="s-eyebrow light"><Icon name="globe" size={14} />USA → Ghana &amp; Africa</span>
@@ -61,7 +61,7 @@ export default function Home() {
             </dl>
           </div>
           <div className="s-live" aria-label="Example shipment">
-            <div className="s-live-img"><Image src="/images/about-2.jpg" alt="Container truck at the port" fill sizes="(max-width: 1000px) 90vw, 440px" /><span className="s-pill light">● Live shipment</span></div>
+            <div className="s-live-img"><Image src="/images/suv.jpg" alt="Container truck at the port" fill sizes="(max-width: 1000px) 90vw, 440px" /><span className="s-pill light">● Live shipment</span></div>
             <div className="s-live-body">
               <div className="s-live-head"><div><b>2017 Honda Accord EX</b><small>SCW-24012 · Newark, NJ → Tema</small></div><span className="s-pill gold">● In Transit</span></div>
               <ol className="s-mini-track">
@@ -136,9 +136,9 @@ export default function Home() {
             </ul>
           </div>
           <div className="s-why-imgs">
-            <div className="tall"><Image src="/images/ind-4.jpg" alt="Our U.S. warehouse" fill sizes="(max-width: 1000px) 50vw, 300px" /></div>
-            <div><Image src="/images/ind-5.jpg" alt="Packing cargo for export" fill sizes="(max-width: 1000px) 50vw, 300px" /></div>
-            <div><Image src="/images/blog-2.jpg" alt="Containers at the port" fill sizes="(max-width: 1000px) 50vw, 300px" /></div>
+            <div className="tall"><Image src="/images/warehouse.jpg" alt="Our U.S. warehouse" fill sizes="(max-width: 1000px) 50vw, 300px" /></div>
+            <div><Image src="/images/air.jpg" alt="Packing cargo for export" fill sizes="(max-width: 1000px) 50vw, 300px" /></div>
+            <div><Image src="/images/ocean.jpg" alt="Containers at the port" fill sizes="(max-width: 1000px) 50vw, 300px" /></div>
           </div>
         </div>
       </section>

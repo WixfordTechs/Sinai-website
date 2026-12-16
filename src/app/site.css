@@ -175,7 +175,7 @@ a.s-card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(16, 2
 .s-faq-item p { padding: 0 0 20px; color: var(--s-muted); }
 
 /* CTA band */
-.s-ctaband { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 44px 48px; border-radius: 18px; color: #fff; background: linear-gradient(rgba(19, 40, 90, .9), rgba(19, 40, 90, .9)), url(/images/cta.jpg) center/cover; }
+.s-ctaband { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 44px 48px; border-radius: 18px; color: #fff; background: linear-gradient(rgba(19, 40, 90, .9), rgba(19, 40, 90, .9)), url(/images/port.jpg) center/cover; }
 .s-ctaband h2 { color: #fff; font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; }
 .s-ctaband p { color: rgba(255, 255, 255, .78); margin-top: 6px; }
 

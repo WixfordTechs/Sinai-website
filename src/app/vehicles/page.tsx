@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function VehiclesPage() {
   return (
     <SiteShell cta={false}>
-      <PageBanner crumb="Vehicle Sourcing" title="Find your next car in the U.S." image="/images/lane.jpg"
+      <PageBanner crumb="Vehicle Sourcing" title="Find your next car in the U.S." image="/images/cars.jpg"
         text="Browse U.S. dealerships and auctions, then send us the listing. We check it, buy it and ship it to you." />
       <section className="s-section">
         <div className="s-wrap">

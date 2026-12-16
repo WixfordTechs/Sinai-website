@@ -22,13 +22,13 @@ const options: { icon: IconName; tone: string; title: string; text: string; href
 export default function ShippingPage() {
   return (
     <SiteShell cta={false}>
-      <PageBanner crumb="Shipping & Logistics" title="Air, ocean and container shipping to Africa" image="/images/blog-2.jpg"
+      <PageBanner crumb="Shipping & Logistics" title="Air, ocean and container shipping to Africa" image="/images/port.jpg"
         text="From pickup in the U.S. to delivery at your door – we manage the whole journey." />
       <section className="s-section">
         <div className="s-wrap">
           <div className="s-feature2">
-            <div className="s-feature"><Image src="/images/ind-6.jpg" alt="" fill sizes="(max-width: 800px) 100vw, 600px" /><div><span className="s-pill orange">● Fast</span><h2>Air cargo</h2><p>Parts and small shipments to Accra in about 5–10 days.</p></div></div>
-            <div className="s-feature"><Image src="/images/service-item.jpg" alt="" fill sizes="(max-width: 800px) 100vw, 600px" /><div><span className="s-pill teal">● Best value</span><h2>Ocean freight</h2><p>RoRo and containers for vehicles and heavy cargo to Tema.</p></div></div>
+            <div className="s-feature"><Image src="/images/air.jpg" alt="" fill sizes="(max-width: 800px) 100vw, 600px" /><div><span className="s-pill orange">● Fast</span><h2>Air cargo</h2><p>Parts and small shipments to Accra in about 5–10 days.</p></div></div>
+            <div className="s-feature"><Image src="/images/ocean.jpg" alt="" fill sizes="(max-width: 800px) 100vw, 600px" /><div><span className="s-pill teal">● Best value</span><h2>Ocean freight</h2><p>RoRo and containers for vehicles and heavy cargo to Tema.</p></div></div>
           </div>
           <div className="s-grid3 s-mt">
             {options.map((o) => (
