@@ -23,7 +23,7 @@ export const heroCtas: { label: string; href: string; variant: "light" | "dark" 
   { label: "Get a Shipping Quote", href: "/shipping#quote", variant: "dark" },
 ];
 
-export const partners = ["Cars.com", "AutoTrader", "CarGurus", "Copart", "IAA", "RockAuto", "Car-Part.com"];
+export const partners = ["Cars.com", "AutoTrader", "CarGurus", "Copart", "IAA"];
 
 export const stats = [
   { num: "2", label: "Countries, one team", desc: "Staff in the USA and Ghana handle buying, inspection, loading and delivery." },
@@ -48,7 +48,7 @@ export const services = [
     alt: "Staff checking auto parts on shelves",
     href: "/parts",
     cta: "Request auto parts",
-    text: "Send us a part number or a link from RockAuto or Car-Part.com. We source genuine and used parts in the USA, combine them, and ship them to Ghana.",
+    text: "Send us your VIN and the part you need. We source, verify, buy and ship new and used parts from the USA to Ghana.",
   },
   {
     title: "Ocean Shipping",
@@ -116,20 +116,18 @@ export const faqs = [
   { q: "Which countries do you ship between?", a: "We ship from the United States to Ghana, with offices and staff in both countries." },
   { q: "Can I pay in Ghana cedis?", a: "Yes. Invoices can be paid in USD or GHS at the exchange rate we set, and we accept deposits and part-payments. You can also pay by bank transfer or Zelle and upload your receipt in the portal." },
   { q: "Can you buy a car from Copart or IAA for me?", a: "Yes. Send us the listing link or lot number. We review it, quote the full landed cost and bid or buy on your behalf." },
+  { q: "How do I open a customer account?", a: "Tap Customer Login, then Create account. Enter your name, phone, email and a password. We email you an activation link – once you click it your account is active and you can sign in to send requests, approve quotations and track shipments." },
+  { q: "How do I order auto parts?", a: "Send your vehicle VIN, a description of the part, the condition you prefer, the quantity and optional photos. Sinai CargoWave sources the part, checks it fits, sends you a quotation, buys it once you pay and ships it to Ghana. You deal only with us – we handle every purchase." },
   { q: "How do I track my shipment?", a: "Log in to your customer account or use Track Order. Each shipment moves through Received, Warehouse Processing, Dispatched, In Transit, Arrived, Customs/Delivery and Delivered." },
   { q: "How long does shipping take?", a: "Ocean transit usually takes 4–6 weeks from the US port to Tema, depending on the sailing schedule and how long clearing takes." },
 ];
 
 // Supplier links (M2: editable from the admin panel).
 export const vehicleSources = [
-  { name: "Cars.com", url: "https://www.cars.com", desc: "New and used cars from U.S. dealers." },
-  { name: "AutoTrader", url: "https://www.autotrader.com", desc: "Large dealer and private-seller marketplace." },
-  { name: "CarGurus", url: "https://www.cargurus.com", desc: "Price ratings help you spot a fair deal." },
-  { name: "Copart", url: "https://www.copart.com", desc: "Online auctions – salvage and clean-title vehicles." },
-  { name: "IAA", url: "https://www.iaai.com", desc: "Insurance Auto Auctions – great value, we bid for you." },
+  { name: "Cars.com", url: "https://www.cars.com", desc: "New and used cars from U.S. dealers.", kind: "dealer" },
+  { name: "AutoTrader", url: "https://www.autotrader.com", desc: "Large dealer and private-seller marketplace.", kind: "dealer" },
+  { name: "CarGurus", url: "https://www.cargurus.com", desc: "Price ratings help you spot a fair deal.", kind: "dealer" },
+  { name: "Copart", url: "https://www.copart.com", desc: "Online auctions – salvage and clean-title vehicles.", kind: "auction" },
+  { name: "IAA", url: "https://www.iaai.com", desc: "Insurance Auto Auctions – great value, we bid for you.", kind: "auction" },
 ];
 
-export const partSources = [
-  { name: "RockAuto", url: "https://www.rockauto.com", desc: "Huge catalogue of new parts at low prices." },
-  { name: "Car-Part.com", url: "https://www.car-part.com", desc: "Used and recycled parts from U.S. salvage yards." },
-];

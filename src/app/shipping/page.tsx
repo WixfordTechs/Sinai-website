@@ -7,31 +7,41 @@ import { Icon, type IconName } from "@/components/site/icons";
 
 export const metadata: Metadata = {
   title: "Shipping USA to Ghana | Sinai CargoWave",
-  description: "RoRo, container and air shipping from the USA to Tema, Ghana, with warehousing, consolidation and door-to-door delivery.",
+  description: "Barrels, boxes, general cargo, vehicles and full container bookings from the USA to Tema, Ghana – by ocean or air, with warehousing and door-to-door delivery.",
 };
 
-const options: { icon: IconName; tone: string; title: string; text: string; href: string }[] = [
-  { icon: "plane", tone: "navy", title: "Air Cargo", text: "Fast delivery for parts and small packages.", href: "#quote" },
-  { icon: "ship", tone: "teal", title: "Ocean Freight", text: "RoRo and container shipping for vehicles.", href: "/services/ocean-shipping" },
-  { icon: "box", tone: "gold", title: "Container Shipping", text: "Full and shared containers to West Africa.", href: "/services/ocean-shipping" },
-  { icon: "truck", tone: "orange", title: "Vehicle Transportation", text: "Pickup from dealers, auctions and sellers.", href: "/services/vehicle-sourcing" },
+// What customers can ship – each one is a "What are you shipping?" choice in the quote form.
+const cargoTypes: { icon: IconName; tone: string; title: string; text: string; href: string }[] = [
+  { icon: "box", tone: "orange", title: "Barrels", text: "Shipping barrels and drums for food, clothing and household goods.", href: "/services/barrels-boxes-cargo" },
+  { icon: "box", tone: "gold", title: "Boxes", text: "Small, medium and large boxes – each labelled and tracked.", href: "/services/barrels-boxes-cargo" },
+  { icon: "warehouse", tone: "teal", title: "General Cargo", text: "Electronics, furniture, appliances, machinery and business stock.", href: "/services/barrels-boxes-cargo" },
+  { icon: "car", tone: "navy", title: "Vehicle Transportation", text: "U.S. pickup from dealers, auctions and sellers, then RoRo or container.", href: "/services/ocean-shipping" },
+  { icon: "ship", tone: "green", title: "Full Container Bookings", text: "Book a whole 20ft or 40ft container for vehicles, goods or a mixed load.", href: "/services/ocean-shipping" },
+  { icon: "plane", tone: "orange", title: "Air Cargo", text: "Fast delivery for urgent parts and small packages.", href: "#quote" },
+];
+
+const extras: { icon: IconName; tone: string; title: string; text: string; href: string }[] = [
   { icon: "warehouse", tone: "green", title: "Warehousing & Consolidation", text: "Store and combine items before shipping.", href: "/services/warehouse-receiving" },
-  { icon: "home", tone: "navy", title: "Door-to-Door Delivery", text: "Customs and delivery handled for you.", href: "/services/customs-and-delivery" },
+  { icon: "home", tone: "navy", title: "Customs & Door-to-Door Delivery", text: "Clearing support and delivery handled for you.", href: "/services/customs-and-delivery" },
 ];
 
 export default function ShippingPage() {
   return (
     <SiteShell cta={false}>
-      <PageBanner crumb="Shipping & Logistics" title="Air, ocean and container shipping to Africa" image="/images/port.jpg"
-        text="From pickup in the U.S. to delivery at your door – we manage the whole journey." />
+      <PageBanner crumb="Shipping & Logistics" title="Barrels, boxes, vehicles & full containers to Africa" image="/images/port.jpg"
+        text="From pickup in the U.S. to delivery at your door – by ocean or air, we manage the whole journey." />
       <section className="s-section">
         <div className="s-wrap">
           <div className="s-feature2">
             <div className="s-feature"><Image src="/images/air.jpg" alt="" fill sizes="(max-width: 800px) 100vw, 600px" /><div><span className="s-pill orange">● Fast</span><h2>Air cargo</h2><p>Parts and small shipments to Accra in about 5–10 days.</p></div></div>
-            <div className="s-feature"><Image src="/images/ocean.jpg" alt="" fill sizes="(max-width: 800px) 100vw, 600px" /><div><span className="s-pill teal">● Best value</span><h2>Ocean freight</h2><p>RoRo and containers for vehicles and heavy cargo to Tema.</p></div></div>
+            <div className="s-feature"><Image src="/images/ocean.jpg" alt="" fill sizes="(max-width: 800px) 100vw, 600px" /><div><span className="s-pill teal">● Best value</span><h2>Ocean freight</h2><p>RoRo, shared and full containers for vehicles, barrels and cargo to Tema.</p></div></div>
           </div>
-          <div className="s-grid3 s-mt">
-            {options.map((o) => (
+          <div className="s-head s-mt">
+            <h2 className="s-h2 sm">What can we ship for you?</h2>
+            <p className="s-muted">Choose your cargo type in the quote form below. Exact rates and sailing dates are confirmed in your quotation.</p>
+          </div>
+          <div className="s-grid3">
+            {[...cargoTypes, ...extras].map((o) => (
               <a key={o.title} href={o.href} className="s-card s-opt">
                 <span className={`s-ico lg ${o.tone}`}><Icon name={o.icon} size={20} /></span>
                 <h3>{o.title}</h3><p>{o.text}</p>

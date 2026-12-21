@@ -64,9 +64,14 @@ Details: ${data.message}` : ""));
                   <option value="" disabled>Select a service</option>
                   <option>Vehicle sourcing + shipping</option>
                   <option>Auto parts procurement</option>
-                  <option>Container shipping</option>
+                  <option>General product sourcing (equipment, machinery, filtration)</option>
+                  <option>Barrels &amp; boxes</option>
+                  <option>Full container booking (20ft / 40ft)</option>
+                  <option>Shared container shipping</option>
                   <option>RoRo vehicle shipping</option>
                   <option>General cargo</option>
+                  <option>Air cargo</option>
+                  <option>Warehousing / customs &amp; delivery</option>
                 </select>
               </label>
               <label className="field">Estimated weight (kg)<input name="weight" type="number" min="0" placeholder="e.g. 1500" /></label>

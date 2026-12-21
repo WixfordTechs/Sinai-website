@@ -8,21 +8,27 @@ import { vehicleSources } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Vehicle Sourcing | Sinai CargoWave",
-  description: "Find a car on Cars.com, AutoTrader, CarGurus, Copart or IAA and we will inspect, buy and ship it from the USA to Ghana.",
+  description: "Buy from trusted U.S. dealerships – or Copart and IAA auctions on request – and we will inspect, buy and ship your car from the USA to Ghana.",
 };
 
 export default function VehiclesPage() {
   return (
     <SiteShell cta={false}>
-      <PageBanner crumb="Vehicle Sourcing" title="Find your next car in the U.S." image="/images/cars.jpg"
-        text="Browse U.S. dealerships and auctions, then send us the listing. We check it, buy it and ship it to you." />
+      <PageBanner crumb="Vehicle Sourcing" title="Buy from trusted U.S. dealerships" image="/images/cars.jpg"
+        text="Browse U.S. dealer stock, then send us the listing. We confirm it with the dealer, buy it and ship it to you. Auction cars available on request." />
       <section className="s-section">
         <div className="s-wrap">
           <div className="s-head">
-            <h2 className="s-h2 sm">Browse marketplaces &amp; auctions</h2>
-            <p className="s-muted">Found a car you like? Copy the link or lot number into the request form below.</p>
+            <span className="s-eyebrow">Recommended</span>
+            <h2 className="s-h2 sm">Dealership sourcing</h2>
+            <p className="s-muted">Most of our customers buy from licensed U.S. dealerships – clean titles, known history and fewer surprises. Found a car you like? Copy the link into the request form below, or just tell us your budget and we will search for you.</p>
           </div>
-          <SourceCards items={vehicleSources} icon="car" />
+          <SourceCards items={vehicleSources.filter((s) => s.kind === "dealer")} icon="car" />
+          <div className="s-head s-mt">
+            <h2 className="s-h2 sm">Auction purchasing (optional)</h2>
+            <p className="s-muted">Prefer an auction car? Send us the lot number.</p>
+          </div>
+          <SourceCards items={vehicleSources.filter((s) => s.kind === "auction")} icon="car" />
           <div className="s-note"><Icon name="shield" size={18} />Buying from Copart or IAA? We can bid or buy on your behalf as a registered buyer, then arrange inland transport and shipping.</div>
         </div>
       </section>

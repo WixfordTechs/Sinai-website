@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import SiteShell from "@/components/SiteShell";
 import PageBanner from "@/components/site/PageBanner";
-import SourceCards from "@/components/site/SourceCards";
 import SiteForm from "@/components/site/SiteForm";
-import { partSources } from "@/lib/content";
+import { Icon } from "@/components/site/icons";
 
 export const metadata: Metadata = {
   title: "Auto Parts | Sinai CargoWave",
-  description: "New and used auto parts from RockAuto, Car-Part.com and U.S. suppliers, checked for fit and shipped to Ghana.",
+  description: "Send your VIN and the part you need. Sinai CargoWave sources, checks fit, buys and ships new and used auto parts from the USA to Ghana.",
 };
 
 const categories = ["Engines", "Transmissions", "Body parts", "Electrical", "Brakes", "Suspension", "Cooling", "Interior"];
@@ -24,8 +23,13 @@ export default function PartsPage() {
             <div className="s-chips">{categories.map((c) => <span key={c}>{c}</span>)}</div>
           </div>
           <div>
-            <h2 className="s-h2 sm">Supplier links</h2>
-            <SourceCards items={partSources} icon="gear" />
+            <h2 className="s-h2 sm">How it works</h2>
+            <ol className="s-plain-steps">
+              <li>Send your vehicle VIN, a description of the part, condition, quantity and optional photos.</li>
+              <li>We source the part in the USA and verify it fits your vehicle.</li>
+              <li>You receive one quotation from Sinai CargoWave – part, handling and shipping included.</li>
+              <li>After payment we buy the part, receive it at our U.S. warehouse and ship it to Ghana.</li>
+            </ol>
           </div>
         </div>
       </section>
@@ -35,7 +39,8 @@ export default function PartsPage() {
           <aside className="s-side-card">
             <h2>Good to know</h2>
             <ul>
-              <li>We confirm compatibility before buying.</li>
+              <li>You deal only with Sinai CargoWave – we buy every part for you.</li>
+              <li>We confirm compatibility with your VIN before buying.</li>
               <li>Used parts are checked for condition.</li>
               <li>Small parts can go by air in about a week.</li>
               <li>Combine several parts into one shipment.</li>

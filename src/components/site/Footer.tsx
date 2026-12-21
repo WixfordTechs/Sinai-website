@@ -2,7 +2,7 @@ import { Logo } from "./icons";
 import { contact } from "@/lib/content";
 
 const cols = [
-  { title: "Services", links: [["Vehicle Sourcing", "/vehicles"], ["Auto Parts", "/parts"], ["Air & Ocean Freight", "/shipping"], ["Warehousing", "/services/warehouse-receiving"], ["Track Order", "/track"]] },
+  { title: "Services", links: [["Vehicle Sourcing", "/services/vehicle-sourcing"], ["Auto Parts", "/services/auto-parts-procurement"], ["General Product Sourcing", "/services/general-product-sourcing"], ["Barrels, Boxes & Cargo", "/services/barrels-boxes-cargo"], ["Vehicle & Container Shipping", "/services/ocean-shipping"], ["All Services", "/services"], ["Track Order", "/track"]] },
   { title: "Company", links: [["About Us", "/about"], ["Guides & Articles", "/blog"], ["Contact", "/contact"], ["Terms of Service", "/terms"], ["Privacy Policy", "/privacy"], ["Shipping & Refund Policy", "/shipping-policy"]] },
 ];
 
@@ -12,7 +12,7 @@ export default function Footer() {
       <div className="s-wrap s-footer-grid">
         <div>
           <Logo />
-          <p>Your trusted bridge between U.S. dealerships, auctions and parts suppliers and customers in Ghana and across Africa.</p>
+          <p>Your trusted bridge between U.S. dealerships and auctions and customers in Ghana and across Africa – with auto parts and products sourced and bought by our own team.</p>
         </div>
         {cols.map((c) => (
           <div key={c.title}>

@@ -7,22 +7,22 @@ import { contact, testimonials } from "@/lib/content";
 const quick: { icon: IconName; title: string; text: string; href: string; tone: string }[] = [
   { icon: "car", title: "Find Your Next Car", text: "Dealers & auctions", href: "/vehicles", tone: "orange" },
   { icon: "gear", title: "Request Auto Parts", text: "New & used parts", href: "/parts", tone: "teal" },
-  { icon: "ship", title: "Get a Shipping Quote", text: "Air, ocean & container", href: "/shipping#quote", tone: "navy" },
+  { icon: "ship", title: "Get a Shipping Quote", text: "Barrels, cargo & containers", href: "/shipping#quote", tone: "navy" },
   { icon: "search", title: "Track Your Order", text: "Live milestones", href: "/track", tone: "gold" },
   { icon: "chat", title: "Chat on WhatsApp", text: "USA & Ghana offices", href: `https://wa.me/${contact.whatsapp[0].wa}`, tone: "green" },
 ];
 
 const homeServices: { icon: IconName; tag: string; tone: string; title: string; text: string; img: string; href: string }[] = [
-  { icon: "car", tag: "Dealers & Auctions", tone: "navy", title: "Vehicle Sourcing", text: "We find, inspect and buy vehicles from trusted U.S. dealerships and auctions like Copart and IAA.", img: "/images/suv.jpg", href: "/services/vehicle-sourcing" },
-  { icon: "gear", tag: "New & Tested Used", tone: "teal", title: "Auto Parts Procurement", text: "Engines, transmissions, body and electrical parts – new or used, sourced and checked for fit.", img: "/images/engine.jpg", href: "/services/auto-parts-procurement" },
-  { icon: "plane", tag: "Air Express", tone: "orange", title: "Air Cargo", text: "Fast air freight for urgent parts and small shipments, door-to-door.", img: "/images/air.jpg", href: "/shipping" },
-  { icon: "ship", tag: "Container & RoRo", tone: "gold", title: "Ocean Freight", text: "RoRo and container shipping for vehicles and heavy cargo to West African ports.", img: "/images/ocean.jpg", href: "/services/ocean-shipping" },
-  { icon: "warehouse", tag: "U.S. Hub", tone: "navy", title: "Warehousing & Consolidation", text: "Store items at our U.S. warehouse and combine them into one shipment.", img: "/images/warehouse.jpg", href: "/services/warehouse-receiving" },
+  { icon: "car", tag: "Dealerships first", tone: "navy", title: "Vehicle Sourcing", text: "We find, inspect and buy vehicles from trusted U.S. dealerships – with Copart and IAA auction buying on request.", img: "/images/cars.jpg", href: "/services/vehicle-sourcing" },
+  { icon: "gear", tag: "New & Tested Used", tone: "teal", title: "Auto Parts Procurement", text: "Send your VIN and the part you need – we source it, check the fit, buy it and ship it. New or tested used.", img: "/images/engine.jpg", href: "/services/auto-parts-procurement" },
+  { icon: "box", tag: "Industrial & more", tone: "orange", title: "General Product Sourcing", text: "Industrial equipment, machinery, filtration systems and other products bought from U.S. suppliers.", img: "/images/services.jpg", href: "/services/general-product-sourcing" },
+  { icon: "ship", tag: "RoRo & Full Containers", tone: "gold", title: "Vehicle & Container Shipping", text: "RoRo for vehicles, shared containers and full 20ft / 40ft container bookings to Tema.", img: "/images/ocean.jpg", href: "/services/ocean-shipping" },
+  { icon: "warehouse", tag: "Barrels & Boxes", tone: "navy", title: "Barrels, Boxes & General Cargo", text: "Send barrels, boxes, personal effects and general cargo home – by shared container or air.", img: "/images/ind-6.jpg", href: "/services/barrels-boxes-cargo" },
   { icon: "truck", tag: "Ghana Delivery", tone: "green", title: "Door-to-Door Delivery", text: "From the U.S. seller to your doorstep in Ghana – we handle every step.", img: "/images/trucks.jpg", href: "/services/customs-and-delivery" },
 ];
 
 const steps = [
-  ["Send a request", "Share a link, VIN or part number."],
+  ["Send a request", "Share a listing link, VIN or part description."],
   ["We review", "Our team checks availability and cost."],
   ["Get a quotation", "Clear breakdown in USD and GHS."],
   ["Approve & pay deposit", "Mobile Money, card or bank transfer."],
@@ -49,7 +49,7 @@ export default function Home() {
           <div>
             <span className="s-eyebrow light"><Icon name="globe" size={14} />USA → Ghana &amp; Africa</span>
             <h1>Your trusted bridge from <span>U.S. dealers</span> to Africa</h1>
-            <p className="s-hero-lead">We source vehicles and auto parts in the United States, buy them on your behalf and ship them safely to Ghana and across Africa – with clear quotes and live tracking.</p>
+            <p className="s-hero-lead">We source vehicles, auto parts and other products in the United States, buy them on your behalf and ship them safely to Ghana and across Africa – with clear quotes and live tracking.</p>
             <div className="s-row">
               <a href="/vehicles" className="s-btn s-btn-orange"><Icon name="car" size={17} />Find Your Next Car</a>
               <a href="/shipping#quote" className="s-btn s-btn-outline">Get a Shipping Quote</a>
@@ -60,13 +60,14 @@ export default function Home() {
               <div><dt>USD / GHS</dt><dd>Transparent pricing</dd></div>
             </dl>
           </div>
-          <div className="s-live" aria-label="Example shipment">
-            <div className="s-live-img"><Image src="/images/suv.jpg" alt="Container truck at the port" fill sizes="(max-width: 1000px) 90vw, 440px" /><span className="s-pill light">● Live shipment</span></div>
+          <div className="s-live" aria-label="Demonstration shipment – sample data, not a real order">
+            <div className="s-live-img"><Image src="/images/ocean.jpg" alt="Shipping containers loaded on a vessel" fill sizes="(max-width: 1000px) 90vw, 440px" /><span className="s-pill light">● Demo shipment</span></div>
             <div className="s-live-body">
-              <div className="s-live-head"><div><b>2017 Honda Accord EX</b><small>SCW-24012 · Newark, NJ → Tema</small></div><span className="s-pill gold">● In Transit</span></div>
+              <div className="s-live-head"><div><b>40ft container · 1 vehicle + 4 barrels</b><small>SCW-24012 · Newark, NJ → Tema</small></div><span className="s-pill gold">● In Transit</span></div>
               <ol className="s-mini-track">
                 {liveStages.map((s, i) => <li key={s} className={i < 3 ? "done" : i === 3 ? "now" : ""}><i>{i < 3 && <Icon name="check" size={12} />}</i>{s}</li>)}
               </ol>
+              <p className="s-demo-note">Sample data for demonstration only – not a real customer shipment.</p>
             </div>
           </div>
         </div>
@@ -104,6 +105,7 @@ export default function Home() {
               </a>
             ))}
           </div>
+          <div className="s-center-cta"><a href="/services" className="s-btn s-btn-orange">Explore all 8 services<Icon name="arrow" size={16} /></a></div>
         </div>
       </section>
 

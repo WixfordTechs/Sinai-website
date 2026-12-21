@@ -20,6 +20,8 @@ const paths: Record<string, React.ReactNode> = {
   ext: <><path d="M15 3h6v6M10 14L21 3M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" /></>,
   check: <path d="M20 6L9 17l-5-5" />,
   plus: <path d="M12 5v14M5 12h14" />,
+  chev: <path d="M6 9l6 6 6-6" />,
+  upload: <><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" /><path d="M17 8l-5-5-5 5M12 3v12" /></>,
   phone: <path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z" />,
   mail: <><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M22 7l-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7" /></>,
   globe: <><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" /></>,
@@ -39,16 +41,11 @@ export function Icon({ name, size = 20, ...rest }: { name: IconName; size?: numb
   );
 }
 
+// Official company logo (public/images/logo.png, trimmed from logo.jpeg).
 export function Logo({ light = true }: { light?: boolean }) {
   return (
-    <a href="/" className={`s-logo ${light ? "" : "dark"}`} aria-label="Sinai CargoWave home">
-      <span className="s-logo-mark">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-          <path d="M3 9c2 0 2-1.5 4.5-1.5S9.5 9 12 9s2-1.5 4.5-1.5S19 9 21 9" />
-          <path d="M3 15c2 0 2-1.5 4.5-1.5S9.5 15 12 15s2-1.5 4.5-1.5S19 15 21 15" />
-        </svg>
-      </span>
-      <span><b>SINAI CARGOWAVE</b><i>Across the Sea with Ease.</i></span>
+    <a href="/" className={`s-logo ${light ? "" : "dark"}`} aria-label="Sinai Logistics home">
+      <img src="/images/logo.png" alt="Sinai Logistics" width={511} height={272} />
     </a>
   );
 }

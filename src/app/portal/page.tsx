@@ -124,7 +124,7 @@ export default function Portal() {
       </>,
     },
     "My Requests": {
-      sub: "Vehicles, parts and shipments you have asked us to handle.",
+      sub: "Vehicles, parts, products and shipments you have asked us to handle.",
       body: reqId
         ? <RequestDetail key={reqId} id={reqId} onBack={() => setReqId(null)} onQuote={() => go("Quotations")}
             onReply={(id) => { notify("Message sent to our team."); pushNote("Request", "Message sent", `Your reply on ${id} was sent. We will respond shortly.`, "My Requests"); }} />
@@ -339,8 +339,9 @@ export default function Portal() {
           </div>
           {v.action}
         </div>
+        <p className="p-demo small" role="note"><b>Demo preview:</b> every request, order, payment and shipment shown here is sample data, not a real customer account.</p>
         <div className="p-body">{v.body}</div>
-        <p className="p-note small">Preview with sample data. Live data, payments and uploads are connected in the backend phase.</p>
+        <p className="p-note small">Live data, payments and uploads are connected in the backend phase.</p>
       </main>
       {paying && <PayModal invoice="INV-5521" item="ORD-1187 · 2019 Toyota Camry SE" total={16450} balance={balance} onClose={() => setPaying(false)} onPaid={onPaid} />}
       {toast && <div className="p-toast">{toast}</div>}

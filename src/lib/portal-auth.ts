@@ -1,5 +1,6 @@
 // Customer portal accounts (frontend only).
-// Customers create their own account and can sign in straight away, no approval step.
+// Registration flow shown to customers: create account → confirm email (activation link) → sign in.
+// Until the backend sends activation emails, a new account can open the portal straight away (preview).
 // In M2 the accounts and the session move to the backend (real authentication).
 // Until then, accounts created here are kept in this browser only; one demo account is built in.
 type Account = { email: string; password: string; name: string };

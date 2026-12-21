@@ -25,7 +25,7 @@ export default function TrackBox() {
       {result === "login" && <div className="s-msg">Live tracking for <b>{id.trim()}</b> is shown in your customer account. <a href="/login">Log in to see it →</a></div>}
       {result === "sample" && (
         <div className="s-track-result">
-          <div className="s-live-head"><div><small>Shipment · sample</small><b>SCW-24012 · 2017 Honda Accord EX</b></div><span className="s-pill gold">● In Transit</span></div>
+          <div className="s-live-head"><div><small>Demo shipment · sample data</small><b>SCW-24012 · 40ft container · 1 vehicle + 4 barrels</b></div><span className="s-pill gold">● In Transit</span></div>
           <ol className="s-mini-track wide">
             {stages.map((s, i) => <li key={s} className={i < 3 ? "done" : i === 3 ? "now" : ""}><i>{i < 3 && <Icon name="check" size={12} />}</i>{s}</li>)}
           </ol>
@@ -34,9 +34,10 @@ export default function TrackBox() {
             <div><dt>Carrier</dt><dd>Ocean · container</dd></div>
             <div><dt>Estimated arrival</dt><dd>Shown in your account</dd></div>
           </dl>
+          <p className="s-demo-note">Sample data for demonstration only – not a real customer shipment.</p>
         </div>
       )}
-      <p className="s-muted small">Log in to your <a href="/login" className="s-link">customer account</a> to see documents, invoices and full shipment history. Try <b>SCW-24012</b> for a sample.</p>
+      <p className="s-muted small">Log in to your <a href="/login" className="s-link">customer account</a> to see documents, invoices and full shipment history. Try <b>SCW-24012</b> to see a demo result (sample data).</p>
     </div>
   );
 }

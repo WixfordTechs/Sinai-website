@@ -18,6 +18,16 @@
 .auth-link { background: none; border: 0; padding: 0; color: var(--orange); font-weight: 600; font-size: inherit; }
 .auth-link.small { align-self: flex-end; margin-top: -8px; }
 .auth-switch { text-align: center; margin: 0; }
+.auth-reg { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.auth-reg li { display: flex; gap: 12px; align-items: flex-start; }
+.auth-reg li > span { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--line); font-size: 12px; font-weight: 700; color: var(--grey, #667085); }
+.auth-reg li.done > span { background: #12a150; border-color: #12a150; color: #fff; }
+.auth-reg li.now > span { border-color: var(--orange); color: var(--orange); }
+.auth-reg b { display: block; font-size: 14px; }
+.auth-reg small { display: block; font-size: 12.5px; color: #667085; }
+.auth-reg.compact { padding: 12px 14px; background: var(--bg); border-radius: 10px; gap: 8px; }
+.auth-reg.compact small { display: none; }
+.auth-reg.compact li > span { width: 22px; height: 22px; font-size: 11px; }
 .auth-demo { margin: 0; padding: 10px 12px; background: var(--bg); border-left: 2px solid var(--gold); font-size: 12px; }
 @media (max-width: 809.98px) {
   .auth { grid-template-columns: 1fr; }
@@ -53,6 +63,7 @@
 .p-head .body { margin: 0; }
 .p-body { display: flex; flex-direction: column; gap: 20px; }
 .p-note { margin-top: 32px; font-size: 12px; }
+.p-demo { margin: 0 0 20px; padding: 10px 14px; background: #fbf2d8; color: #6f570c; border-left: 3px solid var(--gold); font-size: 13px; }
 
 /* ---------- Building blocks ---------- */
 .p-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 14px; }

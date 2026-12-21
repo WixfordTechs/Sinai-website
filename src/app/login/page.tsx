@@ -7,9 +7,19 @@ import { shipmentStages } from "@/lib/portal-data";
 import { signIn, signUp } from "@/lib/portal-auth";
 import "../portal.css";
 
+// How a new customer account becomes active. Shown on the sign-up form, the side panel
+// and the confirmation screen. Email delivery and real activation arrive with the backend (M2).
+const regSteps = [
+  ["Create your account", "Name, phone, email and a password – about one minute."],
+  ["Confirm your email", "We email you an activation link. Your account is active once you click it."],
+  ["Sign in and start", "Send requests, approve quotations and track shipments."],
+];
+
 export default function LoginPage() {
   const router = useRouter();
-  const [mode, setMode] = useState<"signin" | "signup" | "reset">("signin");
+  const [mode, setMode] = useState<"signin" | "signup" | "reset" | "created">("signin");
+  const [newEmail, setNewEmail] = useState("");
+  const [resent, setResent] = useState(false);
   const [resetSent, setResetSent] = useState(false);
   const [error, setError] = useState("");
   const signup = mode === "signup";
@@ -21,11 +31,12 @@ export default function LoginPage() {
     if (signup) {
       if (data.password !== data.confirm) { setError("The two passwords do not match."); return; }
       if (signUp(data.name, data.email, data.password) === "exists") { setError("An account with this email already exists. Please sign in instead."); return; }
-      router.push("/portal");
+      setNewEmail(data.email);
+      setMode("created");
       return;
     }
     if (signIn(data.email, data.password) === "ok") { router.push("/portal"); return; }
-    setError("We couldn't sign you in. Check your email and password. New here? Create a free account.");
+    setError("We couldn't sign you in. Check your email and password, and make sure you have activated your account from the email we sent. New here? Create a free account.");
   };
 
   return (
@@ -34,17 +45,39 @@ export default function LoginPage() {
         <Brand />
         <div>
           <span className="eyebrow light">Customer access</span>
-          <h1 className="h2">Everything about your order, in one place</h1>
+          <h1 className="h2">{signup || mode === "created" ? "Open your free customer account" : "Everything about your order, in one place"}</h1>
           <p className="body">Requests, quotations, payments, warehouse items and shipments, from the USA to your door in Ghana.</p>
-          <ol className="auth-stages">
-            {shipmentStages.map((s, i) => <li key={s}><span>{i + 1}</span>{s}</li>)}
-          </ol>
+          {signup || mode === "created" ? (
+            <ol className="auth-stages">
+              {regSteps.map(([t], i) => <li key={t}><span>{i + 1}</span>{t}</li>)}
+            </ol>
+          ) : (
+            <ol className="auth-stages">
+              {shipmentStages.map((s, i) => <li key={s}><span>{i + 1}</span>{s}</li>)}
+            </ol>
+          )}
         </div>
         <a href="/" className="auth-back">← Back to website</a>
       </section>
 
       <section className="auth-main">
-        {mode === "reset" ? (
+        {mode === "created" ? (
+          <div className="auth-card">
+            <h2 className="h4">Check your email to activate your account</h2>
+            <p className="body">We sent an activation link to <b>{newEmail}</b>. Click it to activate your account, then sign in.</p>
+            <ol className="auth-reg">
+              {regSteps.map(([t, d], i) => (
+                <li key={t} className={i === 0 ? "done" : i === 1 ? "now" : ""}><span>{i === 0 ? "✓" : i + 1}</span><div><b>{t}</b><small>{d}</small></div></li>
+              ))}
+            </ol>
+            <p className="small">The link is valid for 24 hours. Can&apos;t find it? Check your spam folder.</p>
+            {resent && <p className="auth-demo small">A new activation link is on its way to {newEmail}.</p>}
+            <button type="button" className="auth-link" style={{ alignSelf: "flex-start" }} onClick={() => setResent(true)}>Resend activation email</button>
+            <p className="auth-demo small">Preview only: activation emails are sent once the backend is connected. Use the button below to see the customer portal.</p>
+            <button type="button" className="submit" onClick={() => router.push("/portal")}>Continue to portal (preview)</button>
+            <p className="small auth-switch"><button type="button" className="auth-link" onClick={() => { setMode("signin"); setResent(false); }}>← Back to sign in</button></p>
+          </div>
+        ) : mode === "reset" ? (
           <form className="auth-card" onSubmit={submit}>
             <h2 className="h4">Reset your password</h2>
             <p className="body">Enter the email on your account and we will send you a reset link.</p>
@@ -56,7 +89,12 @@ export default function LoginPage() {
         ) : (
         <form className="auth-card" onSubmit={submit}>
           <h2 className="h4">{signup ? "Create your account" : "Sign in"}</h2>
-          <p className="body">{signup ? "Sign up in a minute and start tracking your requests, quotations and shipments right away." : "Use the email and password of your customer account."}</p>
+          <p className="body">{signup ? "Sign up in a minute. We will email you a link to activate your account." : "Use the email and password of your customer account."}</p>
+          {signup && (
+            <ol className="auth-reg compact" aria-label="How registration works">
+              {regSteps.map(([t, d], i) => <li key={t}><span>{i + 1}</span><div><b>{t}</b><small>{d}</small></div></li>)}
+            </ol>
+          )}
 
           {signup && (
             <>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import * as d from "@/lib/portal-data";
 import { usd, ghs } from "@/lib/portal-data";
 import { Badge, Card, Timeline } from "./ui";
@@ -40,6 +41,11 @@ export default function OrderDetail({ id, balance: liveBal, onBack, onPay, onShi
             </Card>
           ) : (
             <Card title="Shipment"><p className="small muted">Not dispatched yet. Your items are at our U.S. warehouse – we will create a shipment once ready.</p></Card>
+          )}
+          {det.info && (
+            <Card title="Product information">
+              <dl className="p-dl">{det.info.map(([k, v]) => <Fragment key={k}><dt>{k}</dt><dd>{v}</dd></Fragment>)}</dl>
+            </Card>
           )}
           <Card title="Cost breakdown">
             <table className="p-lines"><tbody>

@@ -28,11 +28,9 @@ const SPEC: Record<Kind, { service: string; title: string; button: string; field
     button: "Send parts request",
     fields: [
       { name: "part", label: "Part name", placeholder: "Alternator, headlight, engine…", required: true },
-      { name: "partNo", label: "Part number (optional)", placeholder: "OEM or RockAuto number" },
-      { name: "vehicle", label: "For vehicle (make, model, year)", placeholder: "Honda Accord 2016", required: true },
+      { name: "vin", label: "Vehicle VIN", placeholder: "17-character VIN", required: true },
       { name: "qty", label: "Quantity", type: "number", placeholder: "1" },
       { name: "condition", label: "Condition", options: ["New", "Used – tested", "Either"] },
-      { name: "link", label: "Link (optional)", placeholder: "RockAuto or Car-Part.com link" },
       { name: "shipping", label: "Shipping", options: ["Air – faster", "Ocean – cheaper", "Not sure yet"] },
       { name: "destination", label: "Delivery city in Ghana", placeholder: "Kumasi" },
     ],
