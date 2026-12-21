@@ -5,7 +5,7 @@
 // Until then, accounts created here are kept in this browser only; one demo account is built in.
 type Account = { email: string; password: string; name: string };
 const DEMO: Account[] = [
-  { email: "kwame@example.com", password: "demo1234", name: "Kwame Mensah" },
+  { email: "customer@gmail.com", password: "1qazxsw2", name: "Kwame Mensah" },
 ];
 
 const KEY = "scw-portal-session";

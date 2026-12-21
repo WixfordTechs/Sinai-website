@@ -7,7 +7,7 @@ export const ghs = (n: number) => "GH₵" + Math.round(n * RATE).toLocaleString(
 // Matches the Agreement status flow (7 stages).
 export const shipmentStages = ["Received", "Warehouse Processing", "Dispatched", "In Transit", "Arrived", "Customs / Delivery", "Delivered"];
 
-export const customer = { name: "Kwame Mensah", first: "Kwame", initials: "KM", city: "Accra", email: "kwame@example.com", phone: "+233 24 000 0000", address: "East Legon, Accra, Ghana" };
+export const customer = { name: "Kwame Mensah", first: "Kwame", initials: "KM", city: "Accra", email: "customer@gmail.com", phone: "+233 24 000 0000", address: "East Legon, Accra, Ghana" };
 
 export type Tone = "orange" | "gold" | "green" | "navy" | "grey" | "red";
 
