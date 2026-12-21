@@ -23,7 +23,7 @@ const badgeCount: Partial<Record<Tab, number>> = { "My Requests": 2, Quotations:
 export default function Portal() {
   const router = useRouter();
   const [authed, setAuthed] = useState(false);
-  // Only admin-approved customers who signed in may see the portal.
+  // Only signed-in customers may see the portal.
   useEffect(() => { if (hasSession()) setAuthed(true); else router.replace("/login"); }, [router]);
   const [tab, setTab] = useState<Tab>("Dashboard");
   const [menu, setMenu] = useState(false);

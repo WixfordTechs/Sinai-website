@@ -4,8 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Brand from "@/components/Brand";
 import { shipmentStages } from "@/lib/portal-data";
-import { signIn } from "@/lib/portal-auth";
-import { sendRequest } from "@/lib/sendRequest";
+import { signIn, signUp } from "@/lib/portal-auth";
 import "../portal.css";
 
 export default function LoginPage() {
@@ -13,8 +12,6 @@ export default function LoginPage() {
   const [mode, setMode] = useState<"signin" | "signup" | "reset">("signin");
   const [resetSent, setResetSent] = useState(false);
   const [error, setError] = useState("");
-  const [requested, setRequested] = useState(false);
-  const [busy, setBusy] = useState(false);
   const signup = mode === "signup";
 
   const submit = async (e: React.FormEvent) => {
@@ -22,17 +19,13 @@ export default function LoginPage() {
     if (mode === "reset") { setResetSent(true); return; } // Email delivery is wired in M2.
     const data = Object.fromEntries(new FormData(e.currentTarget as HTMLFormElement)) as Record<string, string>;
     if (signup) {
-      // Access request: the team reviews it and an admin activates the account. No portal access yet.
-      setBusy(true);
-      try {
-        await sendRequest({ name: data.name, email: data.email, phone: data.phone, service: "Customer portal access request", destination: data.country, message: `Please create a customer portal account for ${data.name} (${data.country}).` });
-      } catch { /* still show the confirmation: the team also follows up on WhatsApp */ }
-      setBusy(false);
-      setRequested(true);
+      if (data.password !== data.confirm) { setError("The two passwords do not match."); return; }
+      if (signUp(data.name, data.email, data.password) === "exists") { setError("An account with this email already exists. Please sign in instead."); return; }
+      router.push("/portal");
       return;
     }
     if (signIn(data.email, data.password) === "ok") { router.push("/portal"); return; }
-    setError("We couldn't sign you in. Check your email and password. New customers can only sign in after our team has approved and activated their account.");
+    setError("We couldn't sign you in. Check your email and password. New here? Create a free account.");
   };
 
   return (
@@ -62,8 +55,8 @@ export default function LoginPage() {
           </form>
         ) : (
         <form className="auth-card" onSubmit={submit}>
-          <h2 className="h4">{signup ? "Request portal access" : "Sign in"}</h2>
-          <p className="body">{signup ? "Send us your details. Our team verifies them and activates your account – we'll email you when you can sign in." : "Customer accounts are activated by our team. Use the email and password we sent you."}</p>
+          <h2 className="h4">{signup ? "Create your account" : "Sign in"}</h2>
+          <p className="body">{signup ? "Sign up in a minute and start tracking your requests, quotations and shipments right away." : "Use the email and password of your customer account."}</p>
 
           {signup && (
             <>
@@ -75,19 +68,18 @@ export default function LoginPage() {
             </>
           )}
           <label className="field">Email<input name="email" required type="email" placeholder="you@example.com" onChange={() => setError("")} /></label>
-          {!signup && <label className="field">Password<input name="password" required type="password" minLength={6} placeholder="••••••••" onChange={() => setError("")} /></label>}
+          <label className="field">Password<input name="password" required type="password" minLength={6} placeholder="••••••••" onChange={() => setError("")} /></label>
+          {signup && <label className="field">Confirm password<input name="confirm" required type="password" minLength={6} placeholder="••••••••" onChange={() => setError("")} /></label>}
           {!signup && <button type="button" className="auth-link small" onClick={() => setMode("reset")}>Forgot password?</button>}
           {signup && <label className="check"><input type="checkbox" required /> I agree to the Terms of Service and Privacy Policy</label>}
 
           {error && <p className="auth-error small" role="alert">{error}</p>}
-          {requested
-            ? <p className="auth-demo small" role="status"><b>Request received.</b> Our team will verify your details and activate your account. You will get an email with your sign-in details once it is approved.</p>
-            : <button type="submit" className="submit" disabled={busy}>{signup ? (busy ? "Sending…" : "Request access") : "Sign in"}</button>}
+          <button type="submit" className="submit">{signup ? "Create account" : "Sign in"}</button>
 
           <p className="small auth-switch">
-            {signup ? "Already approved? " : "New customer? "}
-            <button type="button" className="auth-link" onClick={() => { setMode(signup ? "signin" : "signup"); setError(""); setRequested(false); }}>
-              {signup ? "Sign in" : "Request access"}
+            {signup ? "Already have an account? " : "New customer? "}
+            <button type="button" className="auth-link" onClick={() => { setMode(signup ? "signin" : "signup"); setError(""); }}>
+              {signup ? "Sign in" : "Create account"}
             </button>
           </p>
                   </form>
