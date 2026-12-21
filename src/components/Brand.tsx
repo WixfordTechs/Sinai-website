@@ -2,7 +2,7 @@
 export default function Brand() {
   return (
     <a href="/" className="brand" aria-label="Sinai Logistics home">
-      <img src="/images/logo.png" alt="Sinai Logistics" width={511} height={272} />
+      <span className="logo-crop"><img src="/images/logo.jpeg" alt="Sinai Logistics" width={1344} height={756} /></span>
     </a>
   );
 }

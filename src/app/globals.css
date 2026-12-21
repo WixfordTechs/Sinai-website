@@ -77,7 +77,10 @@ button { font: inherit; cursor: pointer; }
 .nav.solid { background: var(--navy); padding-top: 12px; padding-bottom: 12px; box-shadow: 0 6px 24px rgba(0,0,0,.15); }
 .nav-inner { max-width: var(--max); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .brand { display: inline-flex; align-items: center; padding: 4px 8px; background: var(--white); border-radius: var(--radius); }
-.brand img { display: block; height: 44px; width: auto; }
+.brand { --h: 44px; }
+/* logo.jpeg crop – shared by the public site header/footer and the portal/login brand */
+.logo-crop { display: block; width: calc(var(--h) * 1.9227); height: var(--h); overflow: hidden; }
+.logo-crop img { display: block; height: calc(var(--h) * 1.3597); width: auto; max-width: none; margin: calc(var(--h) * -0.1799) 0 0 calc(var(--h) * -0.2482); }
 .brand-mark { width: 26px; height: 26px; border-radius: 2px; background: var(--navy); display: grid; place-items: center; }
 .brand b { color: var(--orange); font-weight: 700; }
 .nav-links { display: flex; gap: 2px; padding: 4px; background: rgba(255,255,255,.1); backdrop-filter: blur(8px); border-radius: var(--radius); }
