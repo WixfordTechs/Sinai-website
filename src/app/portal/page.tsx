@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { hasSession, signOut } from "@/lib/portal-auth";
 import Brand from "@/components/Brand";
@@ -12,9 +12,10 @@ import NewRequestForm from "@/components/portal/NewRequestForm";
 import OrderDetail from "@/components/portal/OrderDetail";
 import PayModal from "@/components/portal/PayModal";
 import VehicleInfo from "@/components/portal/VehicleInfo";
+import { contact } from "@/lib/content";
 import "../portal.css";
 
-const tabs = ["Dashboard", "My Requests", "Quotations", "Orders", "Invoices & Payments", "Warehouse Items", "Shipments", "Documents", "Notifications", "Profile"] as const;
+const tabs = ["Dashboard", "My Requests", "Quotations", "Orders", "Invoices & Payments", "Warehouse Items", "Shipments", "Documents", "Notifications", "Support", "Profile"] as const;
 const kindTone: Record<d.NoteKind, Tone> = { Quotation: "orange", Payment: "green", Shipment: "navy", Warehouse: "gold", Request: "red" };
 type Tab = (typeof tabs)[number];
 const badgeCount: Partial<Record<Tab, number>> = { "My Requests": 2, Quotations: 1 };
@@ -35,6 +36,9 @@ export default function Portal() {
   const unread = notes.filter((n) => !n.read).length;
   const [reqId, setReqId] = useState<string | null>(null);
   const [orderId, setOrderId] = useState<string | null>(null);
+  const [msgs, setMsgs] = useState<d.SupportMsg[]>(d.support);
+  const [draft, setDraft] = useState("");
+  const [topic, setTopic] = useState("General question");
   const [paying, setPaying] = useState(false);
   const [payList, setPayList] = useState(d.payments);
   const [balance, setBalance] = useState(4200);
@@ -225,8 +229,16 @@ export default function Portal() {
         <Card title="Received items" action={<button className="p-btn" onClick={() => notify("Shipping request sent for your warehouse items.")}>Request shipping</button>}>
           <div className="table-wrap"><table>
             <thead><tr><th>Item</th><th>Qty</th><th>Received</th><th>Storage</th><th>Status</th></tr></thead>
-            <tbody>{d.warehouse.map((w) => <tr key={w.id}><td><b>{w.name}</b><small>{w.id}</small></td><td>{w.qty}</td><td>{w.received}<small>{w.days} days</small></td><td>{usd(w.storage)}</td><td><Badge tone="navy">{w.status}</Badge></td></tr>)}</tbody>
+            <tbody>{d.warehouse.map((w) => <tr key={w.id}><td><div className="p-wh-item"><img src={w.photos[0]} alt="" /><div><b>{w.name}</b><small>{w.id} · {w.weight}</small></div></div></td><td>{w.qty}</td><td>{w.received}<small>{w.days} days</small></td><td>{usd(w.storage)}</td><td><Badge tone="navy">{w.status}</Badge></td></tr>)}</tbody>
           </table></div>
+        </Card>
+        <Card title="Item photos">
+          <p className="small muted">Photos taken by our warehouse team when each item arrived.</p>
+          <div className="p-photo-grid">
+            {d.warehouse.flatMap((w) => w.photos.map((src, i) => (
+              <figure key={w.id + i}><img src={src} alt={`${w.name}, photo ${i + 1}`} /><figcaption>{w.id} · photo {i + 1}</figcaption></figure>
+            )))}
+          </div>
         </Card>
       </>,
     },
@@ -260,6 +272,40 @@ export default function Portal() {
         {noteList(notes.filter((n) => noteFilter === "All" || (noteFilter === "Unread" ? !n.read : n.kind === noteFilter)))}
         <p className="small muted">Choose how you receive alerts in <button className="p-link" onClick={() => go("Profile")}>Profile → Notification preferences</button>.</p>
       </Card>,
+    },
+    Support: {
+      sub: "Questions about an order, payment or shipment? Message our team.",
+      body: <div className="p-2col">
+        <Card title="Messages with Sinai CargoWave">
+          <ul className="p-thread">
+            {msgs.map((m, i) => (
+              <li key={i} className={m.from === "me" ? "you" : "team"}><small>{m.name} · {m.when}</small><p>{m.text}</p></li>
+            ))}
+          </ul>
+          <form className="p-support-form" onSubmit={(e) => {
+            e.preventDefault();
+            if (!draft.trim()) return;
+            setMsgs([...msgs, { from: "me", name: d.customer.name, text: `[${topic}] ${draft.trim()}`, when: "Just now" }]);
+            setDraft("");
+            notify("Message sent. Our team usually replies within one business day.");
+          }}>
+            <label className="field">Topic
+              <select value={topic} onChange={(e) => setTopic(e.target.value)}>
+                {["General question", "Request or quotation", "Payment", "Warehouse", "Shipment", "Documents"].map((t) => <option key={t}>{t}</option>)}
+              </select>
+            </label>
+            <label className="field">Message<textarea rows={3} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Type your message..." /></label>
+            <button className="p-btn" type="submit">Send message</button>
+          </form>
+        </Card>
+        <Card title="Other ways to reach us">
+          <dl className="p-dl">
+            {contact.whatsapp.map((w) => <Fragment key={w.wa}><dt>{w.label}</dt><dd><a href={`https://wa.me/${w.wa}`} target="_blank" rel="noreferrer">WhatsApp {w.display}</a></dd></Fragment>)}
+            <dt>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>
+          </dl>
+          <p className="small muted">Demo preview: messages are saved on this screen only until the backend is connected.</p>
+        </Card>
+      </div>,
     },
     Profile: {
       sub: "Your contact details and notification preferences.",

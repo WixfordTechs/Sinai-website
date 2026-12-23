@@ -352,3 +352,6 @@ a.s-card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(16, 2
   .s-about-img { min-height: 300px; }
   .s-logo { --h: 48px; }
 }
+
+.s-slogan { margin: 14px 0 0; font-weight: 600; font-style: italic; color: var(--orange, #f26a21); letter-spacing: .02em; }
+.s-slogan + p { margin-top: 8px; }

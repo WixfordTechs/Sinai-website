@@ -277,3 +277,13 @@ tr.p-click:hover td b { color: var(--orange); }
 .p-inspect p { margin: 4px 0 0; }
 @media (max-width: 900px) { .p-vehicle { grid-template-columns: 1fr; } }
 .auth-error { margin: 0; padding: 10px 12px; border-radius: 10px; background: #fdecec; color: #a12a2a; }
+
+/* Warehouse photos + support form */
+.p-wh-item { display: flex; align-items: center; gap: 12px; }
+.p-wh-item img { width: 56px; height: 40px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+.p-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-top: 12px; }
+.p-photo-grid figure { margin: 0; }
+.p-photo-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; }
+.p-photo-grid figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.p-support-form { display: grid; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.p-support-form textarea { resize: vertical; }

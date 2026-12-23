@@ -13,12 +13,12 @@ const quick: { icon: IconName; title: string; text: string; href: string; tone: 
 ];
 
 const homeServices: { icon: IconName; tag: string; tone: string; title: string; text: string; img: string; href: string }[] = [
-  { icon: "car", tag: "Dealerships first", tone: "navy", title: "Vehicle Sourcing", text: "We find, inspect and buy vehicles from trusted U.S. dealerships – with Copart and IAA auction buying on request.", img: "/images/cars.jpg", href: "/services/vehicle-sourcing" },
-  { icon: "gear", tag: "New & Tested Used", tone: "teal", title: "Auto Parts Procurement", text: "Send your VIN and the part you need – we source it, check the fit, buy it and ship it. New or tested used.", img: "/images/engine.jpg", href: "/services/auto-parts-procurement" },
-  { icon: "box", tag: "Industrial & more", tone: "orange", title: "General Product Sourcing", text: "Industrial equipment, machinery, filtration systems and other products bought from U.S. suppliers.", img: "/images/services.jpg", href: "/services/general-product-sourcing" },
-  { icon: "ship", tag: "RoRo & Full Containers", tone: "gold", title: "Vehicle & Container Shipping", text: "RoRo for vehicles, shared containers and full 20ft / 40ft container bookings to Tema.", img: "/images/ocean.jpg", href: "/services/ocean-shipping" },
-  { icon: "warehouse", tag: "Barrels & Boxes", tone: "navy", title: "Barrels, Boxes & General Cargo", text: "Send barrels, boxes, personal effects and general cargo home – by shared container or air.", img: "/images/ind-6.jpg", href: "/services/barrels-boxes-cargo" },
-  { icon: "truck", tag: "Ghana Delivery", tone: "green", title: "Door-to-Door Delivery", text: "From the U.S. seller to your doorstep in Ghana – we handle every step.", img: "/images/trucks.jpg", href: "/services/customs-and-delivery" },
+  { icon: "car", tag: "Dealerships first", tone: "navy", title: "Vehicle Sourcing & Purchasing", text: "We find, inspect and buy vehicles from trusted U.S. dealerships – with Copart and IAA auction buying on request.", img: "/images/cars.jpg", href: "/services/vehicle-sourcing" },
+  { icon: "gear", tag: "New & Tested Used", tone: "teal", title: "Auto Parts Sourcing & Procurement", text: "Send your VIN and the part you need – we source it, check the fit, buy it and ship it. New or tested used.", img: "/images/engine.jpg", href: "/services/auto-parts-procurement" },
+  { icon: "box", tag: "Industrial & more", tone: "orange", title: "General Product & Industrial Equipment", text: "Industrial equipment, machinery, filtration systems and other products bought from U.S. suppliers.", img: "/images/services.jpg", href: "/services/general-product-sourcing" },
+  { icon: "ship", tag: "RoRo, Barrels & Containers", tone: "gold", title: "Ocean Freight & Container Shipping", text: "RoRo for vehicles, shared space for barrels and boxes, and full 20ft / 40ft containers to Tema.", img: "/images/ocean.jpg", href: "/services/ocean-shipping" },
+  { icon: "plane", tag: "Fastest option", tone: "navy", title: "Air Cargo Shipping", text: "Fast air freight to Accra for urgent parts, equipment and small packages.", img: "/images/air.jpg", href: "/services/air-cargo" },
+  { icon: "truck", tag: "Customs & Delivery", tone: "green", title: "Door-to-Door, Customs & Delivery", text: "From the U.S. seller to your door in Ghana, with customs clearance assistance at Tema.", img: "/images/trucks.jpg", href: "/services/customs-and-delivery" },
 ];
 
 const steps = [
@@ -47,7 +47,7 @@ export default function Home() {
         <Image src="/images/hero.jpg" alt="" fill priority sizes="100vw" className="s-hero-img" />
         <div className="s-wrap s-hero-grid">
           <div>
-            <span className="s-eyebrow light"><Icon name="globe" size={14} />USA → Ghana &amp; Africa</span>
+            <span className="s-eyebrow light"><Icon name="globe" size={14} />Sinai CargoWave · Across the Sea with Ease</span>
             <h1>Your trusted bridge from <span>U.S. dealers</span> to Africa</h1>
             <p className="s-hero-lead">We source vehicles, auto parts and other products in the United States, buy them on your behalf and ship them safely to Ghana and across Africa – with clear quotes and live tracking.</p>
             <div className="s-row">

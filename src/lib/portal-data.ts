@@ -54,8 +54,15 @@ export const payments = [
 ];
 
 export const warehouse = [
-  { name: "Used engine 2.5L (crated)", id: "WH-0931", qty: 1, received: "Dec 06", days: 3, storage: 15, status: "In storage" },
-  { name: "Floor mats + roof rack", id: "WH-0930", qty: 2, received: "Dec 04", days: 5, storage: 10, status: "In storage" },
+  { name: "Used engine 2.5L (crated)", id: "WH-0931", qty: 1, received: "Dec 06", days: 3, storage: 15, status: "In storage", weight: "182 kg", photos: ["/images/engine.jpg", "/images/ind-4.jpg"] },
+  { name: "Floor mats + roof rack", id: "WH-0930", qty: 2, received: "Dec 04", days: 5, storage: 10, status: "In storage", weight: "14 kg", photos: ["/images/ind-5.jpg"] },
+];
+
+// Support conversation with the Sinai team (sample until the backend is connected).
+export type SupportMsg = { from: "me" | "team"; name: string; text: string; when: string };
+export const support: SupportMsg[] = [
+  { from: "me", name: "Kwame Mensah", text: "Hello, can the floor mats ship together with the engine?", when: "Dec 08, 10:12" },
+  { from: "team", name: "Ama · Sinai CargoWave", text: "Yes – we will consolidate both items into one ocean shipment. You will see it under Shipments once it is booked.", when: "Dec 08, 11:40" },
 ];
 
 export const shipments = [

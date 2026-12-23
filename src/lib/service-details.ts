@@ -16,7 +16,7 @@ export type ServiceDetail = {
 export const serviceDetails: ServiceDetail[] = [
   {
     slug: "vehicle-sourcing",
-    title: "Vehicle Sourcing",
+    title: "Vehicle Sourcing & Purchasing",
     summary: "We source vehicles from trusted U.S. dealerships first – with auction buying available on request – then inspect, buy and prepare them for export to Ghana.",
     hero: "/images/cars.jpg",
     intro: { eyebrow: "Dealership sourcing", title: "The right car, bought from a U.S. dealership for you.", text: "Most of our customers buy from licensed U.S. dealerships: clean titles, known history and fewer surprises. Send us a Cars.com, AutoTrader or CarGurus link – or just your budget – and our U.S. team confirms the car, buys it on your behalf and handles everything up to the ship. Prefer an auction car? We can bid on Copart and IAA too." },
@@ -42,7 +42,7 @@ export const serviceDetails: ServiceDetail[] = [
   },
   {
     slug: "auto-parts-procurement",
-    title: "Auto Parts Procurement",
+    title: "Auto Parts Sourcing & Procurement",
     summary: "Send your VIN and the part you need – we source, verify, buy and ship new and tested used parts from the USA to Ghana.",
     hero: "/images/ind-3.jpg",
     intro: { eyebrow: "Auto parts", title: "One company for the whole order: sourcing, buying and shipping.", text: "Send your vehicle VIN and describe the part you need. Sinai CargoWave finds it in the USA, verifies it fits your vehicle, sends you one clear quotation, buys it once you pay and ships it to Ghana by air or ocean." },
@@ -68,7 +68,7 @@ export const serviceDetails: ServiceDetail[] = [
   },
   {
     slug: "general-product-sourcing",
-    title: "General Product Sourcing",
+    title: "General Product & Industrial Equipment Procurement",
     summary: "Sourcing and procurement of industrial equipment, machinery, filtration systems and other non-automotive products from U.S. suppliers.",
     hero: "/images/services.jpg",
     intro: { eyebrow: "Product sourcing & procurement", title: "Not just cars – we buy what your business needs.", text: "Send us a product name, model number, specification sheet or supplier link. We find reliable U.S. suppliers, confirm price and availability, buy on your behalf and ship it to you with the rest of your cargo." },
@@ -93,17 +93,69 @@ export const serviceDetails: ServiceDetail[] = [
     cta: { label: "Request a product", href: "/products#request" },
   },
   {
+    slug: "vehicle-pickup-transport",
+    title: "Vehicle Pickup & Transportation",
+    summary: "We collect vehicles from U.S. dealerships, auctions and private sellers and move them safely to our warehouse or the export port.",
+    hero: "/images/trucks.jpg",
+    intro: { eyebrow: "Pickup & transportation", title: "From the seller's lot to the port, handled for you.", text: "Once a vehicle is bought, our U.S. team books a licensed carrier to collect it, checks it on arrival and keeps you updated until it is loaded for Ghana. You can also use this service for a vehicle you already own in the USA." },
+    facts: [["Dealers", "Auctions & private sellers"], ["Insured", "Licensed carriers"], ["Photos", "On pickup and arrival"], ["7", "Tracked stages"]],
+    solutions: {
+      eyebrow: "What we do", title: "Safe inland transport across the USA.", img: "/images/lane.jpg",
+      items: [
+        ["Pickup booking", "We arrange collection from the dealership, auction yard or seller address as soon as the vehicle is paid for."],
+        ["Open or enclosed carriers", "Open trailers for most vehicles; enclosed transport for high-value cars on request."],
+        ["Condition check", "Photos and notes are taken at pickup and on arrival, and added to your customer account."],
+        ["To warehouse or port", "Vehicles go to our warehouse for consolidation or straight to the export port for RoRo or container loading."],
+      ],
+    },
+    cards: {
+      eyebrow: "Where we collect", title: "Pickup from anywhere in the USA.", text: "Transit times depend on distance and carrier schedule and are confirmed in your quotation.",
+      items: [
+        { img: "/images/cars.jpg", tag: "Dealerships", badge: "Most common", title: "Dealer pickup", rows: [["From:", "Licensed U.S. dealers"], ["To:", "Warehouse or port"]] },
+        { img: "/images/blog-1.jpg", tag: "Auctions", badge: "Fast release", title: "Auction yard pickup", rows: [["From:", "Copart and IAA yards"], ["To:", "Warehouse or port"]] },
+        { img: "/images/trucks.jpg", tag: "Private", badge: "On request", title: "Private seller pickup", rows: [["From:", "Seller or your U.S. address"], ["To:", "Warehouse or port"]] },
+      ],
+    },
+    cta: { label: "Request vehicle pickup", href: "/shipping#quote" },
+  },
+  {
+    slug: "air-cargo",
+    title: "Air Cargo Shipping",
+    summary: "Fast air freight from the USA to Accra for urgent parts, documents, electronics and small cargo.",
+    hero: "/images/air.jpg",
+    intro: { eyebrow: "Air cargo", title: "When it cannot wait for the ship.", text: "Air cargo is the fastest way to get parts, equipment and small packages to Ghana. We receive your items at our U.S. warehouse, pack and weigh them, book the flight and update you until they are ready for collection or delivery." },
+    facts: [["Days", "Not weeks"], ["Accra", "Kotoka International Airport"], ["By weight", "Clear pricing"], ["Tracked", "In your account"]],
+    solutions: {
+      eyebrow: "What we ship", title: "Air freight for time-sensitive items.", img: "/images/ind-4.jpg",
+      items: [
+        ["Auto parts", "Urgent service parts, sensors, electronics and small body parts."],
+        ["Equipment & spares", "Machine spares, tools and filtration parts that keep your business running."],
+        ["Personal packages", "Boxes and packages that need to arrive quickly."],
+        ["Consolidated air shipments", "Several items are combined into one air shipment to keep the cost down."],
+      ],
+    },
+    cards: {
+      eyebrow: "How it works", title: "From our warehouse to Accra.", text: "Restricted, hazardous and oversized items are reviewed before booking. Rates and flight dates are confirmed in your quotation.",
+      items: [
+        { img: "/images/warehouse.jpg", tag: "Step 1", badge: "U.S. warehouse", title: "Receive & weigh", rows: [["We:", "Check, pack and weigh"], ["You see:", "Photos and weight"]] },
+        { img: "/images/air.jpg", tag: "Step 2", badge: "Flight", title: "Book & fly", rows: [["We:", "Book the flight and file papers"], ["You see:", "Tracking and ETA"]] },
+        { img: "/images/quote.jpg", tag: "Step 3", badge: "Ghana", title: "Collect or deliver", rows: [["From:", "Kotoka airport, Accra"], ["To:", "Pickup or door delivery"]] },
+      ],
+    },
+    cta: { label: "Get an air cargo quote", href: "/shipping#quote" },
+  },
+  {
     slug: "ocean-shipping",
-    title: "Ocean Shipping",
-    summary: "RoRo and container shipping from U.S. ports to Tema, with booking, export paperwork and loading handled for you.",
+    title: "Ocean Freight & Container Shipping",
+    summary: "RoRo, shared and full container shipping from U.S. ports to Tema – for vehicles, barrels, boxes and general cargo.",
     hero: "/images/service-item.jpg",
-    intro: { eyebrow: "Ocean shipping", title: "Reliable sailings from the USA to Tema.", text: "Whether it is one car or a full container, we book space with trusted carriers, prepare the export documents and keep you updated from loading to arrival." },
+    intro: { eyebrow: "Ocean freight", title: "Reliable sailings from the USA to Tema.", text: "Whether it is one car, a few barrels or a full container, we book space with trusted carriers, prepare the export documents and keep you updated from loading to arrival." },
     facts: [["RoRo", "For running vehicles"], ["20ft / 40ft", "Container options"], ["4–6 wks", "Typical transit"], ["7", "Tracked stages"]],
     solutions: {
       eyebrow: "Our solutions", title: "Shipping built around your cargo.", img: "/images/cta.jpg",
       items: [
         ["RoRo for vehicles", "The most economical way to ship a running car – driven on, secured on deck."],
-        ["Shared containers", "Pay only for the space you need by sharing a container with other customers."],
+        ["Barrels, boxes & general cargo", "Pay only for the space you need in a shared container – barrels, boxes, furniture, appliances and business stock."],
         ["Full container bookings", "Book a whole 20ft or 40ft container – extra protection for valuable or non-running vehicles, with room for parts, barrels and boxes."],
         ["Export documentation", "Bill of lading, title and customs export filings prepared for you."],
       ],
@@ -119,37 +171,11 @@ export const serviceDetails: ServiceDetail[] = [
     cta: { label: "Get a shipping quote", href: "#quote" },
   },
   {
-    slug: "barrels-boxes-cargo",
-    title: "Barrels, Boxes & General Cargo",
-    summary: "Ship barrels, boxes, personal effects and general cargo from the USA to Ghana – by shared container or air.",
-    hero: "/images/ind-6.jpg",
-    intro: { eyebrow: "Barrels, boxes & cargo", title: "Send barrels and boxes home, safely.", text: "Drop off or send your barrels, boxes and other cargo to our U.S. warehouse. We log each piece, load it into a shared container (or send it by air if it is urgent) and keep you updated until it is ready for collection or delivery in Ghana." },
-    facts: [["Barrels", "Drums & barrels"], ["Boxes", "Any size"], ["Shared", "Container space"], ["Air", "For urgent items"]],
-    solutions: {
-      eyebrow: "What we ship", title: "One service for everything you send home.", img: "/images/ind-5.jpg",
-      items: [
-        ["Barrels", "Standard shipping barrels and drums for food, clothing and household items."],
-        ["Boxes", "Small, medium and large boxes – each one labelled and logged against your account."],
-        ["General cargo", "Electronics, furniture, appliances, merchandise and business stock, packed or palletised."],
-        ["Vehicles & full containers", "Shipping a car or a full load? See Ocean Shipping for RoRo and full 20ft / 40ft container bookings."],
-      ],
-    },
-    cards: {
-      eyebrow: "How it works", title: "From our warehouse to your family.", text: "Each piece is tracked in your customer account. Exact rates and sailing dates are confirmed in your quotation.",
-      items: [
-        { img: "/images/ind-4.jpg", tag: "Step 1", badge: "U.S. warehouse", title: "Drop off or send", rows: [["You:", "Bring or ship items to us"], ["We:", "Weigh, label and photograph"]] },
-        { img: "/images/ocean.jpg", tag: "Step 2", badge: "Shared container", title: "Load & ship", rows: [["We:", "Consolidate and load"], ["You see:", "Tracking in your account"]] },
-        { img: "/images/trucks.jpg", tag: "Step 3", badge: "Ghana", title: "Collect or deliver", rows: [["From:", "Our Ghana team"], ["To:", "Pickup or door delivery"]] },
-      ],
-    },
-    cta: { label: "Get a cargo quote", href: "#quote" },
-  },
-  {
     slug: "warehouse-receiving",
-    title: "Warehouse Receiving",
-    summary: "Your purchases arrive at our U.S. warehouse, where they are logged, photographed and prepared for dispatch.",
+    title: "Warehousing & Cargo Consolidation",
+    summary: "Your purchases arrive at our U.S. warehouse, where they are logged, photographed, stored and combined into one shipment to Ghana.",
     hero: "/images/ind-4.jpg",
-    intro: { eyebrow: "Warehouse", title: "A U.S. address for everything you buy.", text: "Have sellers ship to our warehouse. We receive each item, photograph it, record it in your account and hold it until you are ready to ship." },
+    intro: { eyebrow: "Warehousing & consolidation", title: "A U.S. address for everything you buy.", text: "Have sellers ship to our warehouse. We receive each item, photograph it, record it in your account and hold it until you are ready to ship." },
     facts: [["Photos", "For every item received"], ["Live", "Inventory in your portal"], ["1", "Shipment for many items"], ["USD / GHS", "Storage billed clearly"]],
     solutions: {
       eyebrow: "What we do", title: "Receiving, storage and consolidation.", img: "/images/services.jpg",
@@ -172,10 +198,10 @@ export const serviceDetails: ServiceDetail[] = [
   },
   {
     slug: "customs-and-delivery",
-    title: "Customs & Delivery",
-    summary: "Help with clearing at Tema and delivery to your door, with updates at every step until the cargo is handed over.",
+    title: "Door-to-Door Shipping, Customs Clearance Assistance & Delivery",
+    summary: "Door-to-door service from the U.S. seller to your address in Ghana – with clearance assistance at Tema and delivery, with updates at every step until the cargo is handed over.",
     hero: "/images/quote.jpg",
-    intro: { eyebrow: "Customs & delivery", title: "The last mile, handled in Ghana.", text: "Our Ghana team prepares you for clearing, connects you with trusted agents and arranges delivery to your home or business anywhere in the country." },
+    intro: { eyebrow: "Door-to-door, customs & delivery", title: "From the U.S. seller to your door in Ghana.", text: "Our Ghana team prepares you for clearing, connects you with trusted agents and arranges delivery to your home or business anywhere in the country." },
     facts: [["Tema", "Main arrival port"], ["Ghana", "Local team"], ["Door", "Delivery anywhere"], ["Online", "Documents in your account"]],
     solutions: {
       eyebrow: "What we do", title: "Clearing and delivery without the stress.", img: "/images/about-2.jpg",
@@ -195,32 +221,6 @@ export const serviceDetails: ServiceDetail[] = [
       ],
     },
     cta: { label: "Arrange delivery", href: "#quote" },
-  },
-  {
-    slug: "online-customer-portal",
-    title: "Online Customer Portal",
-    summary: "Approve quotations, pay invoices, upload receipts and follow every order from any device.",
-    hero: "/images/ind-1.jpg",
-    intro: { eyebrow: "Customer portal", title: "Your whole order, in one account.", text: "Every request, quotation, invoice, document and shipment lives in your Sinai CargoWave account – so you never have to chase updates on the phone." },
-    facts: [["24/7", "Access from any device"], ["USD / GHS", "Invoices and payments"], ["7", "Tracked stages"], ["PDF", "Quotes and invoices"]],
-    solutions: {
-      eyebrow: "What you can do", title: "Everything you need, without the phone calls.", img: "/images/team.jpg",
-      items: [
-        ["Requests & quotations", "Send new requests and approve or decline quotations online."],
-        ["Payments", "Pay deposits and balances online, or upload bank / Zelle receipts for verification."],
-        ["Tracking", "Follow every shipment through Received, In Transit, Arrived and Delivered."],
-        ["Documents & alerts", "Download invoices and titles, and get notified by email or WhatsApp."],
-      ],
-    },
-    cards: {
-      eyebrow: "Inside the portal", title: "Built for customers in Ghana.", text: "Simple screens that work on any phone, with prices in dollars and cedis.",
-      items: [
-        { img: "/images/ind-1.jpg", tag: "Dashboard", badge: "At a glance", title: "Orders & balances", rows: [["See:", "Active requests and orders"], ["Do:", "Pay balances in one tap"]] },
-        { img: "/images/ind-4.jpg", tag: "Warehouse", badge: "Photos", title: "Warehouse items", rows: [["See:", "Items received in the U.S."], ["Do:", "Request shipping"]] },
-        { img: "/images/blog-2.jpg", tag: "Tracking", badge: "7 stages", title: "Shipments", rows: [["See:", "Carrier, route and ETA"], ["Do:", "Download documents"]] },
-      ],
-    },
-    cta: { label: "Open Customer Access", href: "/login" },
   },
 ];
 

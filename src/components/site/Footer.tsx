@@ -2,7 +2,7 @@ import { Logo } from "./icons";
 import { contact } from "@/lib/content";
 
 const cols = [
-  { title: "Services", links: [["Vehicle Sourcing", "/services/vehicle-sourcing"], ["Auto Parts", "/services/auto-parts-procurement"], ["General Product Sourcing", "/services/general-product-sourcing"], ["Barrels, Boxes & Cargo", "/services/barrels-boxes-cargo"], ["Vehicle & Container Shipping", "/services/ocean-shipping"], ["All Services", "/services"], ["Track Order", "/track"]] },
+  { title: "Services", links: [["Vehicle Sourcing", "/services/vehicle-sourcing"], ["Auto Parts", "/services/auto-parts-procurement"], ["Product & Equipment", "/services/general-product-sourcing"], ["Air Cargo", "/services/air-cargo"], ["Ocean Freight", "/services/ocean-shipping"], ["All 8 Services", "/services"], ["Track Order", "/track"]] },
   { title: "Company", links: [["About Us", "/about"], ["Guides & Articles", "/blog"], ["Contact", "/contact"], ["Terms of Service", "/terms"], ["Privacy Policy", "/privacy"], ["Shipping & Refund Policy", "/shipping-policy"]] },
 ];
 
@@ -12,6 +12,7 @@ export default function Footer() {
       <div className="s-wrap s-footer-grid">
         <div>
           <Logo />
+          <p className="s-slogan">Across the Sea with Ease</p>
           <p>Your trusted bridge between U.S. dealerships and auctions and customers in Ghana and across Africa – with auto parts and products sourced and bought by our own team.</p>
         </div>
         {cols.map((c) => (
@@ -29,7 +30,7 @@ export default function Footer() {
       </div>
       <div className="s-wrap s-footer-bottom">
         <span>© {new Date().getFullYear()} Sinai Logistics &amp; Management LLC. All rights reserved.</span>
-        <span>Operating as Sinai CargoWave</span>
+        <span>Sinai CargoWave is operated by Sinai Logistics &amp; Management LLC, the registered operating company.</span>
       </div>
     </footer>
   );

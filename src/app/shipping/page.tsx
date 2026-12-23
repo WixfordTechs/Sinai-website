@@ -12,17 +12,17 @@ export const metadata: Metadata = {
 
 // What customers can ship – each one is a "What are you shipping?" choice in the quote form.
 const cargoTypes: { icon: IconName; tone: string; title: string; text: string; href: string }[] = [
-  { icon: "box", tone: "orange", title: "Barrels", text: "Shipping barrels and drums for food, clothing and household goods.", href: "/services/barrels-boxes-cargo" },
-  { icon: "box", tone: "gold", title: "Boxes", text: "Small, medium and large boxes – each labelled and tracked.", href: "/services/barrels-boxes-cargo" },
-  { icon: "warehouse", tone: "teal", title: "General Cargo", text: "Electronics, furniture, appliances, machinery and business stock.", href: "/services/barrels-boxes-cargo" },
-  { icon: "car", tone: "navy", title: "Vehicle Transportation", text: "U.S. pickup from dealers, auctions and sellers, then RoRo or container.", href: "/services/ocean-shipping" },
+  { icon: "box", tone: "orange", title: "Barrels", text: "Shipping barrels and drums for food, clothing and household goods.", href: "/services/ocean-shipping" },
+  { icon: "box", tone: "gold", title: "Boxes", text: "Small, medium and large boxes – each labelled and tracked.", href: "/services/ocean-shipping" },
+  { icon: "warehouse", tone: "teal", title: "General Cargo", text: "Electronics, furniture, appliances, machinery and business stock.", href: "/services/ocean-shipping" },
+  { icon: "car", tone: "navy", title: "Vehicle Transportation", text: "U.S. pickup from dealers, auctions and sellers, then RoRo or container.", href: "/services/vehicle-pickup-transport" },
   { icon: "ship", tone: "green", title: "Full Container Bookings", text: "Book a whole 20ft or 40ft container for vehicles, goods or a mixed load.", href: "/services/ocean-shipping" },
-  { icon: "plane", tone: "orange", title: "Air Cargo", text: "Fast delivery for urgent parts and small packages.", href: "#quote" },
+  { icon: "plane", tone: "orange", title: "Air Cargo", text: "Fast delivery for urgent parts and small packages.", href: "/services/air-cargo" },
 ];
 
 const extras: { icon: IconName; tone: string; title: string; text: string; href: string }[] = [
-  { icon: "warehouse", tone: "green", title: "Warehousing & Consolidation", text: "Store and combine items before shipping.", href: "/services/warehouse-receiving" },
-  { icon: "home", tone: "navy", title: "Customs & Door-to-Door Delivery", text: "Clearing support and delivery handled for you.", href: "/services/customs-and-delivery" },
+  { icon: "warehouse", tone: "green", title: "Warehousing & Cargo Consolidation", text: "Store and combine items before shipping.", href: "/services/warehouse-receiving" },
+  { icon: "home", tone: "navy", title: "Door-to-Door, Customs & Delivery", text: "Customs clearance assistance and delivery handled for you.", href: "/services/customs-and-delivery" },
 ];
 
 export default function ShippingPage() {

@@ -45,8 +45,8 @@ export function Icon({ name, size = 20, ...rest }: { name: IconName; size?: numb
 // shows only the logo area (CSS in site.css / globals.css; height set with --h).
 export function Logo({ light = true }: { light?: boolean }) {
   return (
-    <a href="/" className={`s-logo ${light ? "" : "dark"}`} aria-label="Sinai Logistics home">
-      <span className="logo-crop"><img src="/images/logo.jpeg" alt="Sinai Logistics" width={1344} height={756} /></span>
+    <a href="/" className={`s-logo ${light ? "" : "dark"}`} aria-label="Sinai CargoWave home">
+      <span className="logo-crop"><img src="/images/logo.jpeg" alt="Sinai CargoWave" width={1344} height={756} /></span>
     </a>
   );
 }

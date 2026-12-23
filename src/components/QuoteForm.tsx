@@ -62,16 +62,16 @@ Details: ${data.message}` : ""));
               <label className="field">Service
                 <select name="service" required defaultValue="">
                   <option value="" disabled>Select a service</option>
-                  <option>Vehicle sourcing + shipping</option>
-                  <option>Auto parts procurement</option>
-                  <option>General product sourcing (equipment, machinery, filtration)</option>
-                  <option>Barrels &amp; boxes</option>
-                  <option>Full container booking (20ft / 40ft)</option>
-                  <option>Shared container shipping</option>
-                  <option>RoRo vehicle shipping</option>
-                  <option>General cargo</option>
-                  <option>Air cargo</option>
-                  <option>Warehousing / customs &amp; delivery</option>
+                  <option>Vehicle sourcing &amp; purchasing</option>
+                  <option>Auto parts sourcing &amp; procurement</option>
+                  <option>General product &amp; industrial equipment procurement</option>
+                  <option>Vehicle pickup &amp; transportation</option>
+                  <option>Air cargo shipping</option>
+                  <option>Ocean freight – RoRo</option>
+                  <option>Ocean freight – barrels, boxes &amp; general cargo</option>
+                  <option>Ocean freight – full container (20ft / 40ft)</option>
+                  <option>Warehousing &amp; cargo consolidation</option>
+                  <option>Door-to-door, customs clearance &amp; delivery</option>
                 </select>
               </label>
               <label className="field">Estimated weight (kg)<input name="weight" type="number" min="0" placeholder="e.g. 1500" /></label>

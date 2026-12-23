@@ -5,7 +5,7 @@ import SiteForm from "@/components/site/SiteForm";
 import { Icon } from "@/components/site/icons";
 
 export const metadata: Metadata = {
-  title: "General Product Sourcing | Sinai CargoWave",
+  title: "General Product & Industrial Equipment Procurement | Sinai CargoWave",
   description: "Industrial equipment, machinery, filtration systems and other products sourced from U.S. suppliers and shipped to Ghana.",
 };
 
@@ -14,7 +14,7 @@ const categories = ["Industrial equipment", "Machinery", "Generators", "Pumps & 
 export default function ProductsPage() {
   return (
     <SiteShell cta={false}>
-      <PageBanner crumb="General Product Sourcing" title="Industrial equipment, machinery & more" image="/images/services.jpg"
+      <PageBanner crumb="Product & Equipment Procurement" title="Industrial equipment, machinery & more" image="/images/services.jpg"
         text="Not just cars and parts – we source and buy non-automotive products from U.S. suppliers and ship them to you." />
       <section className="s-section">
         <div className="s-wrap s-two">
