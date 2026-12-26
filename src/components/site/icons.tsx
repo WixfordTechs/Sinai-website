@@ -41,12 +41,12 @@ export function Icon({ name, size = 20, ...rest }: { name: IconName; size?: numb
   );
 }
 
-// Official company logo: public/images/logo.jpeg. The file has wide white margins, so .logo-crop
+// Official Sinai CargoWave logo: public/images/silogo.jpeg. The file has white margins, so .logo-crop
 // shows only the logo area (CSS in site.css / globals.css; height set with --h).
 export function Logo({ light = true }: { light?: boolean }) {
   return (
     <a href="/" className={`s-logo ${light ? "" : "dark"}`} aria-label="Sinai CargoWave home">
-      <span className="logo-crop"><img src="/images/logo.jpeg" alt="Sinai CargoWave" width={1344} height={756} /></span>
+      <span className="logo-crop"><img src="/images/silogo.jpeg" alt="Sinai CargoWave" width={1024} height={1024} /></span>
     </a>
   );
 }
